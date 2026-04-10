@@ -58,11 +58,11 @@ namespace AppointmentTracker
                         Console.WriteLine("New Appointment Date and Time: ");
                         string newApptDateTime = Console.ReadLine();
                         // use TryParse
-                        if (DateTime.TryParse(newApptDateTime, out DateTime result))
+                        if (DateTime.TryParse(newApptDateTime, out DateTime timeResult))
                         {
-                            // if TryParse recognizes the user input format assign result to the startDate parameter
+                            // if TryParse recognizes the user input format assign timeResult to the startDate parameter
                             // in Appointmnet and assign the 2 strings to the other parameters
-                            var newAppointment = new Appointment(result, newApptTitle, newApptDesc);
+                            var newAppointment = new Appointment(timeResult, newApptTitle, newApptDesc);
                             Console.WriteLine("Appointment added successfully");
                             appointments.Add(newAppointment);
                         }
@@ -88,14 +88,15 @@ namespace AppointmentTracker
                             // foreach loop searches each entry in appointments and writes them all
                             foreach (var appt in appointments)
                             {
-                                Console.WriteLine($"{appt.Title} - {appt.Description} - {appt.StartDate}");
+                                Console.WriteLine($"[{appt.StartDate}] {appt.Title}");
+                                Console.WriteLine($"{appt.Description}");                                
                             }
                         }
                         break;
 
                     // view appointments within next 7 days
                     case "3":
-                        // new variables that use Now to set current time to now and AddDays() to add 7 days
+                        // new variables that use Now to set current time to now and AddDays(7) to add 7 days
                         DateTime now = DateTime.Now;
                         DateTime nextWeek = now.AddDays(7);
                         // set a bool to false and chage to true if there are appointments set within 7 days
@@ -110,7 +111,8 @@ namespace AppointmentTracker
                             // 7 days from now write them
                             if (appt.StartDate >= now && appt.StartDate <= nextWeek)
                             {
-                                Console.WriteLine($"{appt.Title} - {appt.Description} - {appt.StartDate}");
+                                Console.WriteLine($"[{appt.StartDate}] {appt.Title}");
+                                Console.WriteLine($"{appt.Description}");                                
                                 found = true;
                             }
                         }
@@ -141,7 +143,8 @@ namespace AppointmentTracker
                             // Title and Description strings for matches
                             if (appt.Title.ToLower().Contains(keyword) || appt.Description.ToLower().Contains(keyword))
                             {
-                                Console.WriteLine($"{appt.Title} - {appt.Description} - {appt.StartDate}");
+                                Console.WriteLine($"[{appt.StartDate}] {appt.Title}");
+                                Console.WriteLine($"{appt.Description}");                                
                             }
                         }
                         break;
